@@ -1,0 +1,3 @@
+Önceden kurulu OtelDB için otel-projesi/GUNCELLEME.md dosyasını açın. Sadece 09_GUNCELLE.sql çalıştırın. Yeni kurulum için README.md kullanın.
+FORM klasörü öğretmen içindir. Raporun yerel ölçümlü sürümünü almak için backend içinde npm.cmd run rapor çalıştırın ve docs/Proje-Raporu-Olcumlu.pdf dosyasını teslim edin.
+Videodan önce TESLIM_KONTROL.md dosyasını okuyun.

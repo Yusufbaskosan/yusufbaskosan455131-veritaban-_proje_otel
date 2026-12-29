@@ -1,0 +1,33 @@
+digraph ER {
+graph [rankdir=TB,bgcolor="white",pad=".3",nodesep=".24",ranksep=".75",fontname="DejaVu Sans"];
+node [shape=record,style=filled,fillcolor="#ecf6fd",color="#075c92",fontname="DejaVu Sans",fontsize=10];
+edge [color="#42647b",fontname="DejaVu Sans",fontsize=9,arrowhead=none,dir=both,arrowtail=tee,headlabel="N",taillabel="1"];
+OdaTipi [label="{OdaTipi|PK OdaTipiID\lTipAdi, Kapasite\lAciklama, TemelFiyat\l}"];
+Oda [label="{Oda|PK OdaID\lFK OdaTipiID\lOdaNo, Kat, Durum\l}"];
+Sezon [label="{SezonFiyati|PK SezonID\lFK OdaTipiID\lBaslangic, Bitis\lGecelikFiyat\l}"];
+Misafir [label="{Misafir|PK MisafirID\lAd, Soyad, KimlikNo\lTelefon, Eposta, DogumTarihi\l}"];
+Personel [label="{Personel|PK PersonelID\lAd, Soyad, Gorev, IseGiris\l}"];
+Kullanici [label="{Kullanici|PK KullaniciID\lFK MisafirID / PersonelID\lKullaniciAdi, SifreHash, Rol\l}"];
+Rez [label="{Rezervasyon|PK RezervasyonID\lFK MisafirID, OdaID\lGiris, Cikis, KisiSayisi\lDurum, Olusturma\l}"];
+Konak [label="{Konaklama|PK KonaklamaID\lFK RezervasyonID (UQ)\lFK Giris/CikisPersonelID\lGercekGiris, GercekCikis\l}"];
+Hizmet [label="{EkHizmet|PK HizmetID\lHizmetAdi, BirimFiyat\l}"];
+KH [label="{KonaklamaHizmeti|PK KonaklamaHizmetID\lFK KonaklamaID, HizmetID\lAdet, BirimFiyat, Tarih\l}"];
+Odeme [label="{Odeme|PK OdemeID\lFK KonaklamaID (UQ)\lTutar, OdemeTuru, Tarih\l}"];
+Temiz [label="{TemizlikKaydi|PK TemizlikID\lFK OdaID, PersonelID\lTarih, Durum\l}"];
+Log [label="{IslemLog|PK LogID\lTabloAdi, Islem, KayitID\lTarih, EskiDeger, YeniDeger\l}",fillcolor="#faf0d9"];
+OdaTipi -> Oda; OdaTipi -> Sezon;
+Oda -> Rez; Misafir -> Rez;
+Misafir -> Kullanici [headlabel="0..1"]; Personel -> Kullanici [headlabel="0..1"];
+Rez -> Konak [headlabel="0..1"]; Personel -> Konak [label="giriş / çıkış"];
+Konak -> KH; Hizmet -> KH; Konak -> Odeme [headlabel="0..1"];
+Oda -> Temiz; Personel -> Temiz;
+Bildirim [label="{Bildirim|PK BildirimID\lFK RezervasyonID\lTur, Baslik, Mesaj\lTarih, Durum\l}",fillcolor="#e8f2fb"];
+Rez -> Bildirim;
+Gece [label="{RezervasyonGece|PK/FK RezervasyonID\lPK Tarih\lFiyat\l}",fillcolor="#e8f2fb"];
+Rez -> Gece;
+Rez -> Log [style=dashed,headlabel="",taillabel="",label="trigger"]; Odeme -> Log [style=dashed,headlabel="",taillabel="",label="trigger"];
+
+Sec [label="{OdaSecim|PK SecimID\lFK OdaID, MisafirID\lGiris, Cikis, KisiSayisi\lBaslangicUTC, BitisUTC\l}",fillcolor="#ffead4"];
+Yorum [label="{KategoriYorumu|PK/FK RezervasyonID\lFK OdaTipiID\lHizmet, Temizlik, Metin\lOrnek, Tarih\l}",fillcolor="#ffead4"];
+Oda -> Sec; Misafir -> Sec; Rez -> Yorum [headlabel="0..1"]; OdaTipi -> Yorum;
+}
