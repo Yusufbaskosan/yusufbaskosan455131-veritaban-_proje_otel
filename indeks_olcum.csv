@@ -1,0 +1,3 @@
+Deney,Durum,Satir,Eslesen,Tekrar,LogicalReads,CPU_ms,Elapsed_ms,Ortalama_ms
+SQL Server,Indekssiz,26000+,olculecek,30,olculecek,olculecek,olculecek,olculecek
+SQL Server,Indeksli,26000+,olculecek,30,olculecek,olculecek,olculecek,olculecek
